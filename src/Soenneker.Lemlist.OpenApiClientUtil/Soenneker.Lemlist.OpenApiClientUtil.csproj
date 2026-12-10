@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Lemlist.HttpClients" Version="11.0.136" />
+        <PackageReference Include="Soenneker.Lemlist.HttpClients" Version="11.0.137" />
         <PackageReference Include="Soenneker.Lemlist.OpenApiClient" Version="11.0.108" />
     </ItemGroup>
 </Project>
