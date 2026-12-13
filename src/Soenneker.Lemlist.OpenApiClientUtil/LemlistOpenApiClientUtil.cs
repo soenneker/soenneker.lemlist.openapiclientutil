@@ -18,9 +18,10 @@ public sealed class LemlistOpenApiClientUtil : ILemlistOpenApiClientUtil
 
     public LemlistOpenApiClientUtil(ILemlistOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<LemlistOpenApiClient>(async token =>
+        _client = new AsyncSingleton<LemlistOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ILemlistOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
