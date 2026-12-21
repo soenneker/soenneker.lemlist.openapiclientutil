@@ -14,6 +14,7 @@ namespace Soenneker.Lemlist.OpenApiClientUtil;
 /// <inheritdoc cref="ILemlistOpenApiClientUtil" />
 public sealed class LemlistOpenApiClientUtil : ILemlistOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<LemlistOpenApiClient> _client;
 
     public LemlistOpenApiClientUtil(ILemlistOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class LemlistOpenApiClientUtil : ILemlistOpenApiClientUtil
             var clientProvider = (ILemlistOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new LemlistOpenApiClient(requestAdapter);
         });
